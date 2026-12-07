@@ -18,13 +18,13 @@ const {
   CHECKOUT_ADDR = '',
   CURRENCY_ADDR = '',
   PRODUCT_CATALOG_ADDR = '',
-  PRODUCT_REVIEWS_ADDR = '',
   RECOMMENDATION_ADDR = '',
   SHIPPING_ADDR = '',
   ENV_PLATFORM = '',
   OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = '',
   OTEL_SERVICE_NAME = 'frontend',
   PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = '',
+  PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT = '',
 } = process.env;
 
 const nextConfig = {
@@ -33,6 +33,7 @@ const nextConfig = {
   compiler: {
     styledComponents: true,
   },
+  serverExternalPackages: ['pino'],
   // Turbopack configuration (Next.js 16 default bundler)
   // Turbopack automatically handles Node.js polyfills for client bundles
   turbopack: {
@@ -57,13 +58,13 @@ const nextConfig = {
     CHECKOUT_ADDR,
     CURRENCY_ADDR,
     PRODUCT_CATALOG_ADDR,
-    PRODUCT_REVIEWS_ADDR,
     RECOMMENDATION_ADDR,
     SHIPPING_ADDR,
     OTEL_EXPORTER_OTLP_TRACES_ENDPOINT,
     NEXT_PUBLIC_PLATFORM: ENV_PLATFORM,
     NEXT_PUBLIC_OTEL_SERVICE_NAME: OTEL_SERVICE_NAME,
     NEXT_PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT,
+    NEXT_PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: PUBLIC_OTEL_EXPORTER_OTLP_LOGS_ENDPOINT,
   },
   images: {
     loader: "custom",

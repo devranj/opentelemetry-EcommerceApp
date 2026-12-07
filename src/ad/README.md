@@ -39,3 +39,48 @@ From the root of `opentelemetry-demo`, run:
 ```sh
 docker build --file ./src/ad/Dockerfile ./
 ```
+
+## OpenTelemetry configuration
+
+The Java agent is configured with a
+[declarative configuration file](https://opentelemetry.io/docs/zero-code/java/agent/declarative-configuration/),
+the shared [`otel-config.yml`](../../otel-config.yml) at the root of the
+repository, instead of `OTEL_*` environment variables. Docker Compose mounts it
+into the container and points the agent at it through `OTEL_CONFIG_FILE`.
+
+The file references environment variables such as
+`OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAME` and
+`OTEL_RESOURCE_ATTRIBUTES`, so those still need to be set. Its
+`instrumentation/development.java` section configures the agent to capture
+`demo.ad.request_type` and `demo.ad.response_type` from the ad response log's
+Log4j context, and enables the SDK self-observability metrics.
+
+When running outside the container with the Java agent, set
+`OTEL_CONFIG_FILE` to the path of `otel-config.yml` to get the same telemetry.
+
+## Custom metrics: bridging Prometheus to OpenTelemetry
+
+The Ad service intentionally emits custom metrics in **two different ways**:
+
+1. **OpenTelemetry SDK** (recommended): `adRequestsCounter`
+   (`demo.ad.requests`) is created via `GlobalOpenTelemetry.getMeter(...)`
+   and exported to the OTel Collector over OTLP.
+2. **Prometheus client library**: `adsServedCounter`
+   (`demo_ad_served_total{category}`) is created with the
+   `io.prometheus:prometheus-metrics-core` library and exposed on a separate
+   HTTP endpoint (`AD_PROMETHEUS_PORT`, default `9465`). The OTel Collector's
+   `prometheus/ad` receiver scrapes this endpoint and forwards the metric
+   into the same metrics pipeline.
+
+The Prometheus-client path is included to demonstrate a **common pattern
+during OpenTelemetry adoption**: organizations frequently already own a
+significant amount of Prometheus instrumentation (in libraries, third-party
+exporters, or legacy services) and want to ingest those metrics into an
+OpenTelemetry-native pipeline without rewriting everything up front. The
+Collector's `prometheus` receiver is the bridge that makes this possible.
+
+**Recommendation**: this is a *transitional* pattern. Prefer the
+OpenTelemetry SDK for new custom metrics, and migrate existing
+Prometheus-client metrics to it - incremental migration as you touch
+the surrounding code has proven successful in practice, but a focused
+refactor works too; what matters is that the migration happens.
