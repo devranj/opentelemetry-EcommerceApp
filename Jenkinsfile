@@ -44,8 +44,8 @@ pipeline {
             steps {
                 echo 'Checking out OpenTelemetry Ecommerce source code'
 
-                git branch: 'main',
-                    credentialsId: 'OpenTelementry-Observbility-Deployment',
+                git branch: 'panda-opentelementry-dev',
+                    credentialsId: 'opentelemetry-ecommerce-dev',
                     url: 'https://github.com/devranj/opentelemetry-EcommerceApp.git'
             }
         }
