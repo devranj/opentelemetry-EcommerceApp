@@ -81,7 +81,7 @@ pipeline {
                     test -d test
 
                     echo "Docker Compose Configuration:"
-                    test -f docker-compose.yml
+                    test -f compose.yml
 
                     echo "Makefile:"
                     test -f Makefile
