@@ -17,7 +17,7 @@ pipeline {
         APP_NAME = 'opentelemetry-ecommerce'
         GIT_REPOSITORY = 'https://github.com/devranj/opentelemetry-EcommerceApp.git'
     }
-
+//checkin the pipeline.
     stages {
 
         stage('01 - Environment Verification') {
