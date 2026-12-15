@@ -3,6 +3,10 @@ pipeline {
 
     agent any
 
+    trrigers {
+        githubPush()
+    }
+
     options {
         timestamps()
         disableConcurrentBuilds()
